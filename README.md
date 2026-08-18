@@ -28,6 +28,6 @@ Test owner credentials are `admin` / `roofing2026!` unless overridden in `.env`.
 
 ## Deployment
 
-Deploy as one Vercel project from the repository root. The root `vercel.json` builds `client/dist`, serves the React app, and routes `/api/*` to the serverless Express adapter in `api/index.js`. Do not set Vercel's Root Directory to `client` or `server`.
+Deploy as one Vercel project from the repository root. The root `vercel.json` installs both workspaces, builds `client/dist`, serves the React app, and routes `/api/*` to the serverless Express adapter in `api/index.js`. Do not set Vercel's Root Directory to `client` or `server`.
 
 In Vercel Project Settings → Environment Variables, add `DATABASE_URL` (the seeded Neon URL), `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `NODE_ENV=production`. Redeploy after saving variables. The same deployment serves the estimator at `/` and owner panel at `/admin`.

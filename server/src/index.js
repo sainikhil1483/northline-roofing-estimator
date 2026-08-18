@@ -75,4 +75,6 @@ if (process.env.NODE_ENV === 'production') {
   app.get('*', (_, res) => res.sendFile(resolve(clientBuild, 'index.html')));
 }
 app.use((error, _, res, __) => { console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again.' }); });
-app.listen(process.env.PORT || 4000, () => console.log(`API listening on ${process.env.PORT || 4000}`));
+if (!process.env.VERCEL) app.listen(process.env.PORT || 4000, () => console.log(`API listening on ${process.env.PORT || 4000}`));
+
+export default app;

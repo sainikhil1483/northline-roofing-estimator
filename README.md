@@ -22,16 +22,12 @@ Prerequisites: Node 18+ and a PostgreSQL database. A local PostgreSQL 14+ instan
 | `ADMIN_PASSWORD` | Owner sign-in password |
 | `CLIENT_ORIGIN` | Browser origin allowed by the API (local default: `http://localhost:5173`) |
 | `PORT` | API port (default: `4000`) |
+| `VITE_API_BASE_URL` | Optional API URL for a separately hosted API; leave unset for local development and the single-project Vercel deployment. |
 
 Test owner credentials are `admin` / `roofing2026!` unless overridden in `.env`. Run `npm test` to execute calculator tests.
 
 ## Deployment
 
-The repository includes `render.yaml` for a single-service deployment. It builds the React app and has Express serve the generated files and API from one URL, which avoids cross-origin setup in production.
+Deploy as one Vercel project from the repository root. The root `vercel.json` builds `client/dist`, serves the React app, and routes `/api/*` to the serverless Express adapter in `api/index.js`. Do not set Vercel's Root Directory to `client` or `server`.
 
-1. Push this folder to a GitHub repository.
-2. In Render, choose **New → Blueprint** and select that repository.
-3. Provide `DATABASE_URL` from Neon and set a private `ADMIN_PASSWORD`.
-4. Deploy, then run `npm run db:seed` locally once against the same Neon database if it was not seeded already.
-
-Use the generated Render URL for both the public estimator and `/admin` owner-panel URL. A live URL is intentionally not claimed here because deployment requires access to the applicant's hosting account.
+In Vercel Project Settings → Environment Variables, add `DATABASE_URL` (the seeded Neon URL), `JWT_SECRET`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `NODE_ENV=production`. Redeploy after saving variables. The same deployment serves the estimator at `/` and owner panel at `/admin`.
